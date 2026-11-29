@@ -9,6 +9,9 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 - The README leads with what a whole plan gives you, and explains when to use
   intervals.icu's official connector instead (or alongside).
+- The README shows how to get a plan that fits you: ask Claude to read your
+  last few months of training first, and tell it your background and limits.
+  It also has the M8ven score badge.
 
 ## [0.4.0] - 2026-11-25
 

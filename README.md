@@ -5,6 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)
 [![MCP server](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](https://modelcontextprotocol.io)
+[![M8ven Score](https://m8ven.ai/badge/mcp/gustavosoares-intervals-icu-planner-mcp-a8fk8k?v=812186de21ec432b47bba2fd24de2f9c)](https://m8ven.ai/mcp/gustavosoares-intervals-icu-planner-mcp-a8fk8k?s=readme)
 
 **Plan a whole training block with Claude and put it on your
 [intervals.icu](https://intervals.icu) calendar in one go, safely.**
@@ -24,9 +25,16 @@ With this, you ask Claude in plain words.
 
 **Build a plan for your goal and put it on your calendar**
 
-> *"I'm riding a 100 km sportive on 14 June. I have about 6 hours a week:
-> short indoor rides Tuesday to Thursday, a long ride at the weekend. Build me
-> a plan and put it on my calendar."*
+> *"I'm riding a 100 km sportive on 14 June. I've been cycling for three
+> years, usually 4–5 hours a week, and my longest ride this year was 70 km.
+> Look at my fitness and rides over the last 6 months first, then build me a
+> plan: about 6 hours a week, short indoor rides Tuesday to Thursday and a
+> long ride at the weekend. Put it on my calendar."*
+
+The more Claude knows about you, the better the plan fits. Ask it to read
+your recent training from intervals.icu, and tell it how long you've been
+training: then it starts the plan from where you are now, not from a generic
+template. [More on what to tell it](#building-a-plan-from-your-goals).
 
 Or, if you already have one: *"Put my 12-week winter base plan on my
 calendar, starting next Monday."*
@@ -229,6 +237,8 @@ above. More things to ask:
 - **Plan:**
   - *"What's planned for next week?"*
   - *"What's in my workout library?"*
+  - *"Compare the plan's first two weeks with what I rode over the last 3
+    months. Is it too big a jump?"*
 - **Review:**
   - *"Review my race on Sunday: power, heart rate and load against my
     fitness. What went well and what should I work on?"*
@@ -250,12 +260,34 @@ So it needs somewhere to save them: Claude Code can do that directly, and in
 Claude Desktop, add a filesystem extension that can write to a folder of your
 choice.
 
-> I'm riding a 100 km sportive on 14 June and have about 6 hours a week:
-> short indoor rides Tuesday to Thursday, a long ride at the weekend. Build me
-> a plan in `~/training/sportive`, then do a dry-run push and show me the diff.
+> I'm riding a 100 km sportive on 14 June. I've been cycling for three years,
+> usually 4–5 hours a week, and my longest ride this year was 70 km. First
+> look at my fitness and rides over the last 6 months and tell me what you
+> see. Then propose an outline for about 6 hours a week (short indoor rides
+> Tuesday to Thursday, a long ride at the weekend) and explain it before you
+> write anything. Once I agree, build the plan in `~/training/sportive`, do a
+> dry-run push and show me the diff.
 
-Claude will usually ask about your goal and week first. Workouts use % of
-FTP, so set your FTP in intervals.icu (or your training app).
+**Get a plan that fits you.** A plan is only as good as what Claude knows
+about you. Claude will usually ask about your goal and week, but it helps to
+say up front:
+
+- **Your recent training.** *"Look at my fitness and rides for the last 6
+  months."* Claude reads your training load (`get_fitness`) and rides
+  (`get_activities`), so the first weeks match what you've actually been
+  doing. Rides that reached intervals.icu through Strava can't be read one by
+  one ([why](docs/training-apps.md#reading-your-activities)), so then describe
+  your usual week yourself.
+- **Your background.** How long you've been training, your usual weekly
+  hours, your longest recent ride, events you've done before.
+- **Your limits.** Which days you can ride, indoors or outdoors, the longest
+  session that fits on a weekday, holidays or busy weeks, injuries.
+- **Your preferences.** How often you want a recovery week, how much
+  intensity you enjoy.
+- **An outline first.** *"Explain the outline before you write any files"*
+  lets you correct it before there's anything to redo.
+
+Workouts use % of FTP, so set your FTP in intervals.icu (or your training app).
 
 Every plan and workout is checked before anything is sent, so a mistake in
 what Claude wrote is reported, not uploaded. Your answers about fitness and
