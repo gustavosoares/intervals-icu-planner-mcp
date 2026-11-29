@@ -12,6 +12,9 @@ All notable changes to this project are documented here. The format follows
 - The README shows how to get a plan that fits you: ask Claude to read your
   last few months of training first, and tell it your background and limits.
   It also has the M8ven score badge.
+- `plan_guide` tells Claude to read about 6 months of fitness and rides, and
+  to ask how long the athlete has been training, before proposing a plan, so
+  even a short request gets a plan that starts from the athlete's real load.
 
 ## [0.4.0] - 2026-11-25
 

@@ -81,18 +81,26 @@ files. Write the files, then push them with `push_plan`.
 
 ## Steps
 
-1. Agree the outline with the athlete first: goal and date, weeks available,
-   hours per week, which days they ride (indoors or outdoors), rest days and
-   recovery weeks. Fitness numbers from `get_fitness` and recent rides from
-   `get_activities` help set the starting load.
-2. Write `plan.yaml` and one `.zwo` per distinct workout into a folder of the
+1. Find out where the athlete is now, even if they didn't ask you to. Read
+   about 6 months of `get_fitness` (fitness, fatigue, form) and
+   `get_activities` (weekly hours, longest rides, intensity), and tell them
+   what you see. Ask how long they've been training, their usual weekly
+   hours, their longest recent ride, past events and any injuries. Rides
+   imported from Strava come back as empty stubs, so if most rides are
+   stubs, ask them to describe a usual week instead. Start the plan's load
+   from this, not from a generic template.
+2. Agree the outline with the athlete before writing any files: goal and
+   date, weeks available, hours per week, which days they ride (indoors or
+   outdoors), rest days and recovery weeks. Explain how the first weeks
+   compare with their recent training.
+3. Write `plan.yaml` and one `.zwo` per distinct workout into a folder of the
    athlete's choice. Reuse a workout file across weeks rather than copying it.
    If you can't write files here, show them to the athlete to save, and ask
    for the folder path.
-3. Call `push_plan(plan_yaml=<path to plan.yaml>)`. It's a dry run: it
+4. Call `push_plan(plan_yaml=<path to plan.yaml>)`. It's a dry run: it
    validates every file and reports every error together. Fix them and run it
    again until it shows the diff.
-4. Show the athlete the diff. Only call `push_plan(..., dry_run=false)` after
+5. Show the athlete the diff. Only call `push_plan(..., dry_run=false)` after
    they say yes.
 
 ## plan.yaml
