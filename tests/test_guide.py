@@ -1,8 +1,9 @@
+import asyncio
 import re
 
 import yaml
 
-from intervals_icu_planner_mcp import guide
+from intervals_icu_planner_mcp import guide, server
 from intervals_icu_planner_mcp.plan import build_plan
 from intervals_icu_planner_mcp.zwo import MAX_POWER, SEGMENTS, validate_zwo
 
@@ -42,3 +43,17 @@ def test_guide_rules_come_from_the_validator():
 
 def test_guide_never_uses_absolute_watts():
     assert not re.search(r"\b\d+\s?W\b", guide.plan_guide())
+
+
+def test_guide_reads_the_athletes_history_before_the_outline():
+    text = guide.plan_guide()
+    steps = text.split("## Steps", 1)[1].split("\n## ", 1)[0]
+    history = steps.index("get_fitness")
+    assert steps.index("get_activities") < steps.index("Agree the outline")
+    assert history < steps.index("Agree the outline")
+    assert "6 months" in steps
+    assert "how long they've been training" in steps
+    # The tools the steps name must be real MCP tools.
+    tools = {t.name for t in asyncio.run(server.mcp.list_tools())}
+    named = set(re.findall(r"`([a-z_]+)(?:\(|`)", steps))
+    assert {"get_fitness", "get_activities", "push_plan"} <= named <= tools
