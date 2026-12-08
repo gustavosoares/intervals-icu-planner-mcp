@@ -51,7 +51,9 @@ just the calendar: week templates, recovery weeks and per-week changes. A new
 chat sees what the plan is meant to be, and you can reuse it next season, share
 the folder or keep it in git
 ([more](../README.md#why-a-plan-not-single-workouts)). Only the calendar
-events are sent to intervals.icu. The trade-offs:
+events are sent to intervals.icu.
+
+**What are the downsides of a local plan file?**
 
 - It's on that one computer, so you change it from an AI app running there,
   not from your phone or Claude on the web.
