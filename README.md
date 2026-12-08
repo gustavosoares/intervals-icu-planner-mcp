@@ -116,22 +116,27 @@ you can ask Claude how the block is going.
 
 ## This or the official connector?
 
-intervals.icu runs its own [MCP connector](https://www.intervals.icu/connector/):
-hosted by intervals.icu, part of the Supporter plan, and it works in Claude,
-ChatGPT and Gemini. The two do different jobs (as of November 2026):
+intervals.icu has its own [MCP connector](https://www.intervals.icu/connector/),
+which works in ChatGPT, Gemini and other assistants as well as Claude. The two
+do different jobs (as of December 2026):
 
-- **Use the official connector** to talk about your training (readiness,
-  wellness, activity detail, zones and settings), to add the odd workout, for
-  coaching, and when you don't want to install anything.
-- **Use this planner** for a whole block you'll keep reshaping and reusing:
-  - you edit the plan and push it again, and changed sessions are updated in
-    place and dropped ones removed (the connector's `apply_training_plan` only
-    adds sessions);
-  - you have `.zwo` files (the connector has no workout-file import);
+- **Use the official connector** for readiness, wellness, activity detail,
+  zones and settings, coaching, calendar edits (including several at once) and
+  workout-library plans.
+- **Use this planner** for a block you'll keep reshaping after it's on your
+  calendar:
+  - the plan stays a file with week templates: change a template or a week,
+    push again, and changed sessions are updated in place and dropped ones
+    removed with `prune` (the connector puts a library plan on your calendar
+    once; it doesn't change existing plans, and editing a library workout
+    doesn't change sessions already on the calendar);
+  - you want to bring your own `.zwo` files;
   - you want a dry-run diff before every write, including single moves;
   - you want it free, local, and scriptable from a [CLI](docs/cli.md).
 - **Or use both.** This planner only touches events carrying its own uid, so
   you can connect both: analyse your rides with one, plan with the other.
+  If you change one of the planner's sessions elsewhere, see the
+  [FAQ](docs/faq.md) for what the next push does.
 
 ## Quick start
 
@@ -349,6 +354,7 @@ Details in [docs/safety.md](docs/safety.md).
 ## Documentation
 
 - [Setup](docs/setup.md): API key, the macOS Keychain, Claude Desktop and Claude Code
+- [FAQ](docs/faq.md): the official connector, free accounts, your own events, edits made elsewhere, undo, the local plan file, other sports
 - [plan.yaml reference](docs/plan-reference.md): fields, uids, pruning, moving and shifting, the example plan
 - [Training apps and activities](docs/training-apps.md): Zwift, MyWhoosh, Garmin, ERG mode, Strava limits
 - [CLI](docs/cli.md): every command
