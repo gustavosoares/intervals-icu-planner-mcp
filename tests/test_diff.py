@@ -132,3 +132,42 @@ Pushing keeps them; push with prune=true to delete them.
 2 new, 1 updated, 2 unchanged, 1 stale.
 Dry run: nothing was written. Run again with --apply to apply."""
     )
+
+
+def test_owned_event_moved_elsewhere_is_updated(make_plan):
+    """A session moved in intervals.icu (or another app) is put back by the next push."""
+    plan = make_plan()
+    first = plan.events[0]
+    assert first.workout is not None
+    cal = existing_for(plan)
+    cal[0] = cal_event(
+        first.uid,
+        "2026-12-04",
+        id=1,
+        name=first.name,
+        moving_time=first.workout.total_seconds,
+    )
+    diff = compute_diff(plan, cal)
+    change = diff.changes[0]
+    assert change.status == "updated"
+    assert change.fields == (f"date 2026-12-04 -> {first.date}",)
+    assert diff.to_send == [first]
+
+
+def test_owned_event_with_different_steps_is_unchanged(make_plan):
+    """The API doesn't return the .zwo, so edited steps with the same name and length go unseen."""
+    plan = make_plan()
+    first = plan.events[0]
+    assert first.workout is not None
+    cal = existing_for(plan)
+    cal[0] = cal_event(
+        first.uid,
+        first.date.isoformat(),
+        id=1,
+        name=first.name,
+        moving_time=first.workout.total_seconds,
+        workout_doc={"steps": [{"duration": first.workout.total_seconds, "power": {"value": 95}}]},
+    )
+    diff = compute_diff(plan, cal)
+    assert diff.changes[0].status == "unchanged"
+    assert diff.to_send == []

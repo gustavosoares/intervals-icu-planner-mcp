@@ -116,28 +116,27 @@ you can ask Claude how the block is going.
 
 ## This or the official connector?
 
-intervals.icu runs its own [MCP connector](https://www.intervals.icu/connector/):
-hosted by intervals.icu, part of the Supporter plan, and it works in ChatGPT,
-Gemini and other assistants as well as Claude. The two do different jobs
-(as of December 2026):
+intervals.icu has its own [MCP connector](https://www.intervals.icu/connector/),
+which works in ChatGPT, Gemini and other assistants as well as Claude. The two
+do different jobs (as of December 2026):
 
-- **Use the official connector** for everything in your account: readiness,
-  wellness, activity detail, zones and settings, coaching, calendar edits
-  (including several at once) and workout-library plans. Nothing to install.
+- **Use the official connector** for readiness, wellness, activity detail,
+  zones and settings, coaching, calendar edits (including several at once) and
+  workout-library plans.
 - **Use this planner** for a block you'll keep reshaping after it's on your
   calendar:
   - the plan stays a file with week templates: change a template or a week,
     push again, and changed sessions are updated in place and dropped ones
-    removed (the connector puts a library plan on your calendar once; it
-    doesn't change existing plans, and editing a library workout doesn't
-    change sessions already on the calendar);
+    removed with `prune` (the connector puts a library plan on your calendar
+    once; it doesn't change existing plans, and editing a library workout
+    doesn't change sessions already on the calendar);
   - you want to bring your own `.zwo` files;
   - you want a dry-run diff before every write, including single moves;
   - you want it free, local, and scriptable from a [CLI](docs/cli.md).
 - **Or use both.** This planner only touches events carrying its own uid, so
   you can connect both: analyse your rides with one, plan with the other.
   If you change one of the planner's sessions elsewhere, see the
-  [FAQ](#faq) for what the next push does.
+  [FAQ](docs/faq.md) for what the next push does.
 
 ## Quick start
 
@@ -352,41 +351,10 @@ This writes to your real training calendar, so it's built to be hard to misuse:
 
 Details in [docs/safety.md](docs/safety.md).
 
-## FAQ
-
-**Do I need an intervals.icu Supporter plan?** No. It works with a free account.
-
-**Will it touch workouts I added myself?** No. It only sees events carrying its
-plan's uid. Races, notes and workouts you added by hand or with other apps are
-left alone.
-
-**What if I edit one of its sessions in intervals.icu, or with another app?**
-The next push compares each session's date, name, duration and type with the
-plan. If you moved, renamed or changed the length of a session, the diff shows
-it as `~` updated, and applying the push puts it back to match the plan. A
-change to the workout's steps that keeps the same name and duration isn't
-detected, so it stays as you edited it. To change a session for good, change
-the plan: ask Claude, or use `move_workout` / `shift_plan`.
-
-**How do I undo?** `delete_plan` removes exactly the events a plan created,
-with a dry run first. To roll back an edit, push the earlier `plan.yaml` again
-(keeping plans in git makes this easy).
-
-**Do I need my own `.zwo` files?** No. Claude writes them for you. Bring your
-own if you have them.
-
-**Will the workouts reach Zwift, MyWhoosh or my Garmin?** Yes, through
-intervals.icu's usual sync. See [training apps](docs/training-apps.md).
-
-**Running or other sports?** It's built and tested for cycling. A plan's
-`type` field (default `Ride`) takes other intervals.icu activity types, but
-those are untested.
-
-**ChatGPT?** Not supported, see [Other AI apps](#other-ai-apps).
-
 ## Documentation
 
 - [Setup](docs/setup.md): API key, the macOS Keychain, Claude Desktop and Claude Code
+- [FAQ](docs/faq.md): free accounts, your own events, edits made elsewhere, undo, other sports
 - [plan.yaml reference](docs/plan-reference.md): fields, uids, pruning, moving and shifting, the example plan
 - [Training apps and activities](docs/training-apps.md): Zwift, MyWhoosh, Garmin, ERG mode, Strava limits
 - [CLI](docs/cli.md): every command
