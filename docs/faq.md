@@ -48,8 +48,9 @@ keeps past sessions.
 
 **Why is my plan a file on my computer?** So the plan itself is kept, not
 just the calendar: week templates, recovery weeks and per-week changes. A new
-chat sees what the plan is meant to be, and you can reuse it next season, share
-the folder or keep it in git
+chat sees what the plan is meant to be without reading every session back from
+the calendar, and you can reuse it next season, share the folder or keep it in
+git
 ([more](../README.md#why-a-plan-not-single-workouts)). Only the calendar
 events are sent to intervals.icu.
 
