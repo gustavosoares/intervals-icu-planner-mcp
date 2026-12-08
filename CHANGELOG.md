@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- The README's comparison with the official intervals.icu connector is
+  updated, and a new FAQ answers common questions (free accounts, events you
+  added, edits made elsewhere, undo, other sports).
+
 ## [0.4.1] - 2026-11-29
 
 ### Changed
