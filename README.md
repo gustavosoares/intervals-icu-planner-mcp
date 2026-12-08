@@ -354,7 +354,7 @@ Details in [docs/safety.md](docs/safety.md).
 ## Documentation
 
 - [Setup](docs/setup.md): API key, the macOS Keychain, Claude Desktop and Claude Code
-- [FAQ](docs/faq.md): free accounts, your own events, edits made elsewhere, undo, other sports
+- [FAQ](docs/faq.md): the official connector, free accounts, your own events, edits made elsewhere, undo, the local plan file, other sports
 - [plan.yaml reference](docs/plan-reference.md): fields, uids, pruning, moving and shifting, the example plan
 - [Training apps and activities](docs/training-apps.md): Zwift, MyWhoosh, Garmin, ERG mode, Strava limits
 - [CLI](docs/cli.md): every command

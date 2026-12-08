@@ -8,8 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 - The README's comparison with the official intervals.icu connector is more
-  accurate, and a new [FAQ](docs/faq.md) answers common questions (free
-  accounts, events you added, edits made elsewhere, undo, other sports).
+  accurate, and a new [FAQ](docs/faq.md) answers common questions (the
+  official connector, free accounts, events you added, edits made elsewhere,
+  undo, the local plan file, other sports).
 
 ## [0.4.1] - 2026-11-29
 
