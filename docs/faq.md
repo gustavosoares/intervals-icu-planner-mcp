@@ -2,6 +2,27 @@
 
 [← Back to README](../README.md)
 
+**Can the official connector do this for me?** Partly. intervals.icu's
+[official connector](https://www.intervals.icu/connector/) covers readiness,
+wellness, activities, zones and settings, coaching, calendar edits (including
+several at once) and workout-library plans, and it works in ChatGPT, Gemini and
+other assistants. The main differences:
+
+- **Changing a plan after it's on the calendar.** The connector applies a
+  library plan once: it doesn't change existing plans, and editing a library
+  workout doesn't change sessions already on the calendar. Here the plan stays
+  a file: change it, push again, and changed sessions are updated in place and
+  dropped ones removed with `prune`.
+- **A diff before every write.** Every change, even moving one session, shows
+  you what will happen and waits for your yes.
+- **Your own `.zwo` files**, checked before anything is uploaded.
+- **Where it runs.** This planner is free and runs on your computer, so it
+  works in apps that run local MCP servers (Claude Desktop, Claude Code and
+  others), and from a [CLI](cli.md), but not in ChatGPT.
+
+You can use both: this planner only touches its own events. See
+[This or the official connector?](../README.md#this-or-the-official-connector)
+
 **Do I need an intervals.icu Supporter plan?** No. It works with a free account.
 
 **Will it touch workouts I added myself?** No. It only sees events carrying its
@@ -24,6 +45,20 @@ dry run first. To roll back an edit, push the earlier `plan.yaml` again
 (keeping plans in git makes this easy). Push with `prune` to also remove
 sessions the later version added: pruning deletes only from today on, and
 keeps past sessions.
+
+**Why is my plan a file on my computer?** So the plan itself is kept, not
+just the calendar: week templates, recovery weeks and per-week changes. A new
+chat sees what the plan is meant to be, and you can reuse it next season, share
+the folder or keep it in git
+([more](../README.md#why-a-plan-not-single-workouts)). Only the calendar
+events are sent to intervals.icu. The trade-offs:
+
+- It's on that one computer, so you change it from an AI app running there,
+  not from your phone or Claude on the web.
+- Back it up yourself (git works well).
+- If you've set a plans folder, plans have to be saved inside it.
+- The file wins: a change made only on the calendar is undone by the next push
+  (see above).
 
 **Do I need my own `.zwo` files?** No. Claude writes them for you. Bring your
 own if you have them.
